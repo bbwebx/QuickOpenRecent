@@ -1,0 +1,39 @@
+# Root hidden directories
+/.idea
+/.vscode
+/.cursor
+/.trae
+/.qoder
+/.codebuddy
+/.claude
+/.log
+
+# Dependencies and generated files
+/node_modules/
+/vendor/
+/dist/
+/out/
+/coverage/
+/tmp/
+/.vscode-test/
+*.tsbuildinfo
+*.vsix
+
+# System and tool caches
+.DS_Store
+Thumbs.db
+.eslintcache
+
+# Environment files
+.env
+*.local
+*.local.conf
+*.local.env
+*.test.conf
+*.test.env
+
+# Log files
+*.log
+
+# Install script state
+.last-update

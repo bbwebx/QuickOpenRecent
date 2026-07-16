@@ -1,0 +1,118 @@
+{
+  "name": "quick-open-recent",
+  "displayName": "Quick Open Recent",
+  "description": "Quickly access VS Code's native Open Recent picker from the Status Bar and Explorer.",
+  "version": "0.0.1",
+  "publisher": "bbwebx",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bbwebx/QuickOpenRecent.git"
+  },
+  "homepage": "https://github.com/bbwebx/QuickOpenRecent#readme",
+  "bugs": {
+    "url": "https://github.com/bbwebx/QuickOpenRecent/issues"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "open recent",
+    "recent projects",
+    "recent workspaces",
+    "workspace",
+    "project switcher",
+    "explorer",
+    "status bar"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickOpenRecent.openRecent",
+        "title": "Open Recent",
+        "category": "Quick Open Recent",
+        "icon": "$(folder-opened)"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "workbench.explorer.emptyView",
+        "contents": "[Open Recent](command:quickOpenRecent.openRecent)\nOpen a recent folder or workspace.",
+        "when": "workbenchState == empty && config.quickOpenRecent.showInExplorer"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "quickOpenRecent.openRecent",
+          "when": "view == workbench.explorer.fileView && config.quickOpenRecent.showInExplorer",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Quick Open Recent",
+      "type": "object",
+      "properties": {
+        "quickOpenRecent.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show the current project in the Status Bar."
+        },
+        "quickOpenRecent.showInExplorer": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show Open Recent actions in Explorer."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "build": "node esbuild.mjs --production",
+    "package": "vsce package --no-dependencies --githubBranch dev",
+    "watch": "node esbuild.mjs --watch",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run compile-tests && vscode-test"
+  },
+  "overrides": {
+    "diff": "^8.0.3",
+    "serialize-javascript": "^7.0.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^16.18.126",
+    "@types/vscode": "1.74.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.64.0"
+  }
+}

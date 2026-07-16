@@ -1,0 +1,13 @@
+.git/**
+.gitignore
+.github/**
+.vscode/**
+coverage/**
+out/**
+src/**
+test/**
+*.map
+.vscode-test.mjs
+eslint.config.mjs
+esbuild.mjs
+tsconfig*.json
